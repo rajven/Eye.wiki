@@ -130,15 +130,21 @@ Windows DHCP такого не может вообще.
 * Для windows DNS - ввести машину в домен, создать в домене пользователя dns_updater (внести в группы DnsAdmins,DnsUpdateProxy), создать keytab файл и положить его в /opt/Eye/scripts/cfg/dns_updater.keytab. Поменять права для группы DnsAdmins на полные для офисного домена.
 
 `ktutil`
+
 `add_entry -password -p dns_updater@YOURDOMAIN.COM -k 1 -e aes256-cts-hmac-sha1-96`
+
 `wkt /opt/Eye/scripts/cfg/dns_updater.keytab`
+
 `quit`
 
 * Для Bind - создать и подключить в конфиг named.conf rndc-файл  (/etc/bind/rndc.key):
 
 `include "/etc/bind/rndc.key";`
+
 `controls {`
+
 `inet 127.0.0.1 port 953 allow { 127.0.0.1; } keys { "rndc-key"; };`
+
 `};`
 
 **N.B.** Если используется dnsmasq в качестве днс-сервера - не надо ничего. Ни указывать днс-сервер в настройках, ни писать его тип.
